@@ -1,0 +1,13 @@
+[telegram]
+bot_token = ""     # from @BotFather
+api_id = 0         # from my.telegram.org
+api_hash = ""      # from my.telegram.org
+
+# Optional, defaults shown
+# [paths]
+# data_dir = "/workspace/simug/data"
+# work_dir = "/workspace/simug/app"
+
+# [limits]
+# job_time_limit_seconds = 10800
+# max_gif_pixels = 60000000   # frames × width × height of an animated webp

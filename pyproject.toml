@@ -1,0 +1,156 @@
+[project]
+name = "simug"
+version = "0.1.0"
+description = "Private Telegram bot that converts webp and webm files for allowlisted users"
+authors = [
+    { name = "Tsyren Balzhanov", email = "34696545+tsbalzhanov@users.noreply.github.com" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "click>=8.2",
+    "cryptg>=0.6.1",
+    "pillow>=13.0.0",
+    "pydantic>=2.14",
+    "telethon>=1.46,<2",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+### ruff
+[tool.ruff]
+exclude = [
+    ".git",
+    ".mypy_cache",
+    ".pyenv",
+    ".ruff_cache",
+    ".tox",
+    ".vscode",
+]
+line-length = 120
+indent-width = 4
+target-version = "py315"
+
+[tool.ruff.lint]
+select = [
+    "A",      # flake8-builtins
+    "ASYNC",  # flake8-async
+    "B",      # flake8-bugbear
+    "BLE",    # flake8-blind-except
+    "E",      # pycodestyle errors
+    "F",      # pyflakes
+    "ICN003", # banned `from` imports (see banned-from below)
+    "ISC",    # flake8-implicit-str-concat
+    "LOG",    # flake8-logging
+    "G",      # flake8-logging-format
+    "PT",     # flake8-pytest-style
+    "PTH",    # flake8-use-pathlib
+    "RET",    # flake8-return
+    "RUF",    # ruff-specific
+    "SIM",    # flake8-simplify
+    "UP",     # pyupgrade
+]
+ignore = [
+    "PT018",  # composite assertions (`assert a and b`) are fine in tests
+]
+fixable = ["ALL"]
+unfixable = []
+dummy-variable-rgx = "^(_+)$"
+
+# Import rule: stdlib and third-party code is imported as modules (`import pathlib`,
+# `import PIL.Image`), never `from x import name`. Only `__future__`, `typing` and
+# `collections.abc` may use `from` imports; project-local (`simug`) imports are free.
+# ruff can't express "everything except", so list the modules in use and extend as needed.
+[tool.ruff.lint.flake8-import-conventions]
+banned-from = [
+    "PIL",
+    "click",
+    "asyncio",
+    "collections",
+    "contextlib",
+    "copy",
+    "dataclasses",
+    "datetime",
+    "enum",
+    "functools",
+    "json",
+    "logging",
+    "math",
+    "os",
+    "pathlib",
+    "pydantic",
+    "pytest",
+    "re",
+    "shutil",
+    "signal",
+    "stat",
+    "subprocess",
+    "sys",
+    "telethon",
+    "telethon.errors",
+    "telethon.events",
+    "telethon.tl",
+    "telethon.tl.custom",
+    "telethon.tl.types",
+    "time",
+    "tomllib",
+    "types",
+    "warnings",
+]
+
+[tool.ruff.lint.flake8-pytest-style]
+parametrize-names-type = "tuple"
+
+[tool.ruff.lint.per-file-ignores]
+# Test fakes and helpers may touch the filesystem directly inside async functions.
+"tests/**" = ["ASYNC240"]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+skip-magic-trailing-comma = true
+line-ending = "auto"
+docstring-code-format = false
+docstring-code-line-length = "dynamic"
+
+
+### isort
+[tool.isort]
+atomic = true
+balanced_wrapping = true
+color_output = true
+multi_line_output = 5
+line_length = 120
+lines_after_imports = 2
+skip_glob = []
+use_parentheses = true
+
+
+### mypy
+[tool.mypy]
+mypy_path = "src"
+plugins = ["pydantic.mypy"]
+strict = true
+explicit_package_bases = true
+pretty = true
+warn_unreachable = true
+exclude = []
+
+[[tool.mypy.overrides]]
+module = ["telethon", "telethon.*"]
+ignore_missing_imports = true
+
+[dependency-groups]
+dev = [
+    "isort[colors]>=9.0.2",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]

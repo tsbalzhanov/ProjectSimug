@@ -1,0 +1,12 @@
+services:
+  simug:
+    build: .
+    restart: unless-stopped
+    stop_grace_period: 30s
+    volumes:
+      - ./config.toml:/config/simug.toml:ro
+      - ./data:/workspace/simug/data
+      - work:/workspace/simug/app
+
+volumes:
+  work:
